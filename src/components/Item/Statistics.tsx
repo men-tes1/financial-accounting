@@ -31,7 +31,6 @@ function Statistics({ transactions, filteredCount, totalCount }: StatisticsProps
 
   return (
     <Box sx={{ display: 'flex', gap: 2, mb: 3, flexWrap: 'wrap' }}>
-      {/* Доходы */}
       <Paper elevation={2} sx={{ p: 3, flex: 1, minWidth: 250, borderRadius: 3 }}>
         <Typography color="success.main" variant="h5" fontWeight="bold">
           +{totalIncome.toFixed(2)} ₽
@@ -43,8 +42,6 @@ function Statistics({ transactions, filteredCount, totalCount }: StatisticsProps
           {incomeCount} операций • {((incomeCount / (filteredCount || transactions.length)) * 100 || 0).toFixed(0)}%
         </Typography>
       </Paper>
-
-      {/* Расходы */}
       <Paper elevation={2} sx={{ p: 3, flex: 1, minWidth: 250, borderRadius: 3 }}>
         <Typography color="error.main" variant="h5" fontWeight="bold">
           -{totalExpense.toFixed(2)} ₽
@@ -56,8 +53,6 @@ function Statistics({ transactions, filteredCount, totalCount }: StatisticsProps
           {expenseCount} операций • {((expenseCount / (filteredCount || transactions.length)) * 100 || 0).toFixed(0)}%
         </Typography>
       </Paper>
-
-      {/* Баланс */}
       <Paper elevation={2} sx={{ p: 3, flex: 1, minWidth: 250, borderRadius: 3 }}>
         <Typography
           variant="h5"
