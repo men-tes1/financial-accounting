@@ -6,7 +6,6 @@ import {
 } from '@mui/material'
 import { getIconByName } from './categoriesData'
 
-// Импортируем иконки (те же что и в TransactionForm)
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
@@ -100,9 +99,7 @@ function CategoryEditDialog({ open, category, onClose, onSave }: CategoryEditDia
       onClose()
     }
   }
-
   if (!category) return null
-
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle>Редактировать категорию</DialogTitle>
@@ -115,7 +112,6 @@ function CategoryEditDialog({ open, category, onClose, onSave }: CategoryEditDia
             onChange={(e) => setEditedName(e.target.value)}
             sx={{ mb: 3 }}
           />
-
           <FormControl fullWidth sx={{ mb: 3 }}>
             <InputLabel>Тип категории</InputLabel>
             <Select
@@ -127,7 +123,6 @@ function CategoryEditDialog({ open, category, onClose, onSave }: CategoryEditDia
               <MenuItem value="расход">Расход</MenuItem>
             </Select>
           </FormControl>
-
           <Typography variant="subtitle2" gutterBottom>
             Выберите иконку:
           </Typography>
@@ -152,7 +147,6 @@ function CategoryEditDialog({ open, category, onClose, onSave }: CategoryEditDia
               )
             })}
           </Grid>
-
           <Typography variant="subtitle2" gutterBottom>
             Выберите цвет:
           </Typography>
@@ -176,7 +170,6 @@ function CategoryEditDialog({ open, category, onClose, onSave }: CategoryEditDia
               </Grid>
             ))}
           </Grid>
-
           <Paper variant="outlined" sx={{ p: 2, mb: 2 }}>
             <Typography variant="subtitle2" gutterBottom>
               Предпросмотр:
