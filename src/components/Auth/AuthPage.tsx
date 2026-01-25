@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import { Box, Container, Tabs, Tab, Paper, Typography } from '@mui/material';
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
-// Удалите импорт ResetPasswordForm
-// import ResetPasswordForm from "./ResetPasswordForm";
 import { useFirebase } from "../../contexts/FirebaseContext";
 
 const AuthPage = () => {
@@ -72,11 +70,8 @@ const AuthPage = () => {
               Учет личных финансов
             </Typography>
           </Box>
-
-          {/* Если нужно восстановление пароля - оставьте эту логику */}
           {isResetPassword ? (
             <Box sx={{ p: 4 }}>
-              {/* <ResetPasswordForm onBackToLogin={handleBackToLogin} /> */}
               <Typography variant="body1" align="center" color="text.secondary">
                 Функция восстановления пароля временно недоступна
               </Typography>
