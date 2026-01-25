@@ -40,7 +40,6 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToRegister, onForgotPassw
 
     try {
       await login(email, password);
-      // Авторизация успешна, дальше роутинг перенаправит
     } catch (err: any) {
       setError(err.message || 'Ошибка входа');
     } finally {
