@@ -1,33 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Box,
-  Typography,
-  Paper,
-  Grid,
-  Card,
-  CardContent,
-  TextField,
-  Button,
-  Chip,
-  LinearProgress,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  IconButton,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  MenuItem,
-  FormControl,
-  InputLabel,
-  Select,
-  Alert,
-  Snackbar,
-} from '@mui/material';
+import {Box,Typography,Paper,Grid,Card,CardContent,TextField,Button,Chip,
+  LinearProgress,Table,TableBody,TableCell,TableContainer,TableHead,TableRow,IconButton,Dialog, 
+  DialogTitle,DialogContent,DialogActions,MenuItem,FormControl, InputLabel,Select,Alert,
+  Snackbar } from '@mui/material';
 import {
   Edit as EditIcon,
   Delete as DeleteIcon,
@@ -75,7 +50,6 @@ function BudgetPage() {
     recalculateSpent();
   }, []);
 
-  // Обработчик события для обновления
   useEffect(() => {
     const handleRecalculate = () => {
       console.log('Событие recalculateBudget получено');
@@ -87,7 +61,7 @@ function BudgetPage() {
     return () => {
       window.removeEventListener('recalculateBudget', handleRecalculate);
     };
-  }, []); // Пустой массив зависимостей
+  }, []);
 
   const handleAddLimit = () => {
     if (!newLimit.categoryId) {
@@ -192,7 +166,6 @@ function BudgetPage() {
       <Typography variant="subtitle1" color="text.secondary" paragraph>
         Настройте лимиты расходов по категориям
       </Typography>
-
       <Snackbar
         open={!!successMessage}
         autoHideDuration={3000}
@@ -202,7 +175,6 @@ function BudgetPage() {
           {successMessage}
         </Alert>
       </Snackbar>
-
       <Paper elevation={3} sx={{ p: 2, mb: 4, borderRadius: 3 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Typography variant="h6">
@@ -217,7 +189,6 @@ function BudgetPage() {
           </Button>
         </Box>
       </Paper>
-
       <Grid container spacing={3} sx={{ mb: 4 }}>
         <Grid item xs={12} sm={6} md={3}>
           <Card sx={{ borderRadius: 3, height: '100%' }}>
@@ -234,7 +205,6 @@ function BudgetPage() {
             </CardContent>
           </Card>
         </Grid>
-
         <Grid item xs={12} sm={6} md={3}>
           <Card sx={{ borderRadius: 3, height: '100%' }}>
             <CardContent>
@@ -259,7 +229,6 @@ function BudgetPage() {
             </CardContent>
           </Card>
         </Grid>
-
         <Grid item xs={12} sm={6} md={3}>
           <Card sx={{ borderRadius: 3, height: '100%' }}>
             <CardContent>
@@ -275,7 +244,6 @@ function BudgetPage() {
             </CardContent>
           </Card>
         </Grid>
-
         <Grid item xs={12} sm={6} md={3}>
           <Card sx={{ borderRadius: 3, height: '100%' }}>
             <CardContent>
@@ -292,18 +260,15 @@ function BudgetPage() {
           </Card>
         </Grid>
       </Grid>
-
       <Paper elevation={3} sx={{ p: 3, mb: 4, borderRadius: 3 }}>
         <Typography variant="h6" gutterBottom>
           Добавить новый лимит
         </Typography>
-
         {error && (
           <Alert severity="error" sx={{ mb: 2 }}>
             {error}
           </Alert>
         )}
-
         <Grid container spacing={3}>
           <Grid item xs={12} md={4}>
             <FormControl fullWidth>
@@ -337,7 +302,6 @@ function BudgetPage() {
               )}
             </FormControl>
           </Grid>
-
           <Grid item xs={12} md={4}>
             <TextField
               fullWidth
@@ -354,7 +318,6 @@ function BudgetPage() {
               }}
             />
           </Grid>
-
           <Grid item xs={12} md={4}>
             <FormControl fullWidth>
               <InputLabel>Период *</InputLabel>
@@ -371,7 +334,6 @@ function BudgetPage() {
             </FormControl>
           </Grid>
         </Grid>
-
         <Box sx={{ mt: 3, display: 'flex', gap: 2 }}>
           <Button
             variant="contained"
@@ -381,7 +343,6 @@ function BudgetPage() {
           >
             Добавить лимит
           </Button>
-
           <Button
             variant="outlined"
             onClick={() => {
@@ -398,7 +359,6 @@ function BudgetPage() {
           </Button>
         </Box>
       </Paper>
-
       <Paper elevation={3} sx={{ borderRadius: 3 }}>
         <Box sx={{ p: 3, borderBottom: 1, borderColor: 'divider', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Typography variant="h6">
@@ -410,7 +370,6 @@ function BudgetPage() {
             size="small"
           />
         </Box>
-
         {limits.length === 0 ? (
           <Box sx={{ p: 4, textAlign: 'center' }}>
             <Typography color="text.secondary" gutterBottom>
@@ -439,7 +398,6 @@ function BudgetPage() {
                   const percentage = (limit.currentSpent / limit.limitAmount) * 100;
                   const isOverBudget = limit.currentSpent > limit.limitAmount;
                   const remaining = limit.limitAmount - limit.currentSpent;
-
                   return (
                     <TableRow
                       key={limit.id}
@@ -464,7 +422,6 @@ function BudgetPage() {
                           />
                         </Box>
                       </TableCell>
-
                       <TableCell>
                         <Typography variant="body2">
                           {limit.period === 'daily' && 'День'}
@@ -473,13 +430,11 @@ function BudgetPage() {
                           {limit.period === 'yearly' && 'Год'}
                         </Typography>
                       </TableCell>
-
                       <TableCell align="right">
                         <Typography variant="body1" fontWeight="bold">
                           {limit.limitAmount.toFixed(2)} ₽
                         </Typography>
                       </TableCell>
-
                       <TableCell align="right">
                         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
                           <Typography
@@ -494,7 +449,6 @@ function BudgetPage() {
                           </Typography>
                         </Box>
                       </TableCell>
-
                       <TableCell>
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                           <Box sx={{ flexGrow: 1 }}>
@@ -518,7 +472,6 @@ function BudgetPage() {
                           </Typography>
                         </Box>
                       </TableCell>
-
                       <TableCell>
                         {isOverBudget ? (
                           <Chip
@@ -544,7 +497,6 @@ function BudgetPage() {
                           />
                         )}
                       </TableCell>
-
                       <TableCell align="center">
                         <Box sx={{ display: 'flex', gap: 1, justifyContent: 'center' }}>
                           <IconButton
@@ -573,7 +525,6 @@ function BudgetPage() {
           </TableContainer>
         )}
       </Paper>
-
       <Dialog open={editDialogOpen} onClose={() => setEditDialogOpen(false)} maxWidth="sm" fullWidth>
         <DialogTitle>Редактировать лимит</DialogTitle>
         <DialogContent>
@@ -593,7 +544,6 @@ function BudgetPage() {
                   inputProps: { min: 0, step: 0.01 }
                 }}
               />
-
               <FormControl fullWidth sx={{ mb: 3 }}>
                 <InputLabel>Период</InputLabel>
                 <Select
@@ -610,7 +560,6 @@ function BudgetPage() {
                   <MenuItem value="yearly">Ежегодно</MenuItem>
                 </Select>
               </FormControl>
-
               <FormControl fullWidth>
                 <InputLabel>Статус</InputLabel>
                 <Select
@@ -625,7 +574,6 @@ function BudgetPage() {
                   <MenuItem value="inactive">Неактивен</MenuItem>
                 </Select>
               </FormControl>
-
               <Box sx={{ mt: 3, p: 2, bgcolor: 'grey.50', borderRadius: 1 }}>
                 <Typography variant="caption" color="text.secondary" display="block">
                   Создан: {new Date(editingLimit.createdAt).toLocaleDateString('ru-RU')}
