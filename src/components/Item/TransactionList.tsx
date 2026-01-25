@@ -1,11 +1,9 @@
 import { useState } from 'react'
-import {
-  Box, Paper, Typography, IconButton,
+import {Box, Paper, Typography, IconButton,
   Dialog, DialogTitle, DialogContent,
   DialogActions, Button, DialogContentText,
   FormControl, InputLabel, Select, MenuItem,
-  Grid, TextField
-} from '@mui/material'
+  Grid, TextField} from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete'
 import EditIcon from '@mui/icons-material/Edit'
 import { getIconByName } from '../Categories/categoriesData'
@@ -165,9 +163,9 @@ function TransactionList({
 
   const handleTypeChange = (newType: 'доход' | 'расход') => {
     setEditType(newType)
-    setEditCategory('') // Сбрасываем выбор категории при смене типа
-    setEditCategoryColor('#3f51b5') // Сбрасываем цвет
-    setEditCategoryIcon('AttachMoneyIcon') // Сбрасываем иконку
+    setEditCategory('')
+    setEditCategoryColor('#3f51b5')
+    setEditCategoryIcon('AttachMoneyIcon')
   }
 
   const handleCategoryChange = (categoryName: string) => {
@@ -202,7 +200,6 @@ function TransactionList({
         <Typography variant="h6" gutterBottom>
           История операций ({transactions.length})
         </Typography>
-
         <Box>
           {transactions.map((t) => {
             const categoryObj = categories.find(c => c.name === t.category)
@@ -260,7 +257,6 @@ function TransactionList({
                     {t.description && ` • ${t.description}`}
                   </Typography>
                 </Box>
-
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                   <Typography
                     variant="h6"
@@ -269,7 +265,6 @@ function TransactionList({
                   >
                     {t.type === 'доход' ? '+' : '-'}{t.amount.toFixed(2)} ₽
                   </Typography>
-
                   <IconButton
                     onClick={() => handleEditClick(t)}
                     color="primary"
@@ -284,7 +279,6 @@ function TransactionList({
                   >
                     <EditIcon fontSize="small" />
                   </IconButton>
-
                   <IconButton
                     onClick={() => handleDeleteClick(t.id)}
                     color="error"
@@ -304,7 +298,6 @@ function TransactionList({
           })}
         </Box>
       </Paper>
-
       <Dialog
         open={deleteDialogOpen}
         onClose={() => setDeleteDialogOpen(false)}
