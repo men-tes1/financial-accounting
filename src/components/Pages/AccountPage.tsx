@@ -1,20 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Box,
-  Typography,
-  Paper,
-  Grid,
-  TextField,
-  Button,
-  Avatar,
-  Divider,
-  Switch,
-  FormControlLabel,
-  Alert,
-  CardContent,
-  InputAdornment,
-  IconButton,
-} from '@mui/material';
+import { Box,Typography,Paper,Grid,TextField,Button,Avatar,Divider,Switch,FormControlLabel,Alert,CardContent,InputAdornment, IconButton,} from '@mui/material';
 import {
   Save as SaveIcon,
   Edit as EditIcon,
@@ -168,19 +153,16 @@ function AccountPage() {
       <Typography variant="subtitle1" color="text.secondary" paragraph>
         Управление профилем и настройками
       </Typography>
-
       {saveMessage && (
         <Alert severity="success" sx={{ mb: 3 }}>
           {saveMessage}
         </Alert>
       )}
-
       {errorMessage && (
         <Alert severity="error" sx={{ mb: 3 }}>
           {errorMessage}
         </Alert>
       )}
-
       <Grid container spacing={4}>
         <Grid item xs={12} md={8}>
           <Paper elevation={3} sx={{ p: 4, borderRadius: 3, mb: 4 }}>
@@ -205,9 +187,7 @@ function AccountPage() {
                 </Typography>
               </Box>
             </Box>
-
             <Divider sx={{ mb: 4 }} />
-
             <Grid container spacing={3}>
               <Grid item xs={12} md={6}>
                 <TextField
@@ -225,7 +205,6 @@ function AccountPage() {
                   }}
                 />
               </Grid>
-
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
@@ -243,7 +222,6 @@ function AccountPage() {
                   }}
                 />
               </Grid>
-
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
@@ -260,7 +238,6 @@ function AccountPage() {
                   }}
                 />
               </Grid>
-
               <Grid item xs={12} md={6}>
                 <TextField
                   select
@@ -275,7 +252,6 @@ function AccountPage() {
                   <option value="EUR">Евро (€)</option>
                 </TextField>
               </Grid>
-
               {isEditing && (
                 <Grid item xs={12}>
                   <TextField
@@ -306,7 +282,6 @@ function AccountPage() {
                 </Grid>
               )}
             </Grid>
-
             <Box sx={{ mt: 4, display: 'flex', gap: 2 }}>
               {!isEditing ? (
                 <Button
@@ -343,7 +318,6 @@ function AccountPage() {
               <NotificationsIcon />
               Уведомления
             </Typography>
-
             <FormControlLabel
               control={
                 <Switch
@@ -358,7 +332,6 @@ function AccountPage() {
               label="Email уведомления"
               sx={{ display: 'block', mb: 1 }}
             />
-
             <FormControlLabel
               control={
                 <Switch
@@ -373,7 +346,6 @@ function AccountPage() {
               label="Push уведомления"
               sx={{ display: 'block', mb: 1 }}
             />
-
             <FormControlLabel
               control={
                 <Switch
@@ -389,13 +361,11 @@ function AccountPage() {
               sx={{ display: 'block' }}
             />
           </Paper>
-
           <Paper elevation={3} sx={{ p: 3, borderRadius: 3 }}>
             <Typography variant="h6" gutterBottom sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <LockIcon />
               Безопасность
             </Typography>
-
             <Button
               variant="outlined"
               fullWidth
@@ -405,7 +375,6 @@ function AccountPage() {
             >
               Сменить пароль
             </Button>
-
             <Button
               variant="outlined"
               fullWidth
@@ -417,7 +386,6 @@ function AccountPage() {
                 (скоро)
               </Typography>
             </Button>
-
             <Button
               variant="outlined"
               color="error"
@@ -430,12 +398,10 @@ function AccountPage() {
               </Typography>
             </Button>
           </Paper>
-
           <Paper elevation={3} sx={{ p: 3, borderRadius: 3, mt: 3 }}>
             <Typography variant="h6" gutterBottom>
               Статистика профиля
             </Typography>
-
             <CardContent sx={{ p: 0 }}>
               <Typography variant="body2" color="text.secondary" gutterBottom>
                 Дата регистрации:
@@ -447,7 +413,6 @@ function AccountPage() {
                   year: 'numeric'
                 })}
               </Typography>
-
               <Typography variant="body2" color="text.secondary" gutterBottom sx={{ mt: 2 }}>
                 Основная валюта:
               </Typography>
@@ -456,7 +421,6 @@ function AccountPage() {
                   profile.currency === 'USD' ? 'Доллары ($)' :
                     profile.currency === 'EUR' ? 'Евро (€)' : profile.currency}
               </Typography>
-
               <Typography variant="body2" color="text.secondary" gutterBottom sx={{ mt: 2 }}>
                 Статус профиля:
               </Typography>
