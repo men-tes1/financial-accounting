@@ -1,16 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Box,
-  Paper,
-  TextField,
-  Button,
-  Typography,
-  Link,
-  Alert,
-  CircularProgress,
-  InputAdornment,
-  IconButton,
-} from '@mui/material';
+import {Box, Paper,TextField, Button, Typography,Link,Alert, CircularProgress, InputAdornment, IconButton} from '@mui/material';
 import {
   Person as PersonIcon,
   Email as EmailIcon,
@@ -23,7 +12,6 @@ import { useFirebase } from '../../contexts/FirebaseContext';
 interface RegisterFormProps {
   onSwitchToLogin: () => void;
 }
-
 const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -39,29 +27,24 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin }) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-
     if (password !== confirmPassword) {
       setError('Пароли не совпадают');
       return;
     }
-
     if (password.length < 6) {
       setError('Пароль должен содержать не менее 6 символов');
       return;
     }
 
     setIsLoading(true);
-
     try {
       await register(email, password, name);
-      // Регистрация успешна
     } catch (err: any) {
       setError(err.message || 'Ошибка регистрации');
     } finally {
       setIsLoading(false);
     }
   };
-
   return (
     <Paper elevation={3} sx={{ p: 4, maxWidth: 400, width: '100%', borderRadius: 3 }}>
       <Typography variant="h5" align="center" gutterBottom fontWeight="bold">
@@ -73,7 +56,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin }) => {
           {error}
         </Alert>
       )}
-
       <Box component="form" onSubmit={handleSubmit}>
         <TextField
           fullWidth
@@ -90,7 +72,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin }) => {
             ),
           }}
         />
-
         <TextField
           fullWidth
           label="Email"
@@ -107,7 +88,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin }) => {
             ),
           }}
         />
-
         <TextField
           fullWidth
           label="Пароль"
@@ -135,7 +115,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin }) => {
             ),
           }}
         />
-
         <TextField
           fullWidth
           label="Подтвердите пароль"
@@ -162,7 +141,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin }) => {
             ),
           }}
         />
-
         <Button
           type="submit"
           fullWidth
