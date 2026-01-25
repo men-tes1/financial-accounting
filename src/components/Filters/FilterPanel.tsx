@@ -1,23 +1,6 @@
 import { useState } from 'react';
-import {
-  Box,
-  Paper,
-  Typography,
-  Collapse,
-  IconButton,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
-  TextField,
-  Chip,
-  Button,
-  Grid,
-  Divider,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-} from '@mui/material';
+import {Box,Paper,Typography,Collapse, IconButton,FormControl,InputLabel,Select,MenuItem,TextField,Chip,
+  Button, Grid, Divider, Accordion,AccordionSummary,AccordionDetails} from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -191,7 +174,6 @@ const FilterPanel = ({
             <ExpandMoreIcon sx={{ transform: expanded ? 'rotate(180deg)' : 'none' }} />
           </IconButton>
         </Box>
-
         <Collapse in={expanded}>
           <Box sx={{ p: 2 }}>
             <Box sx={{ mb: 3 }}>
@@ -246,7 +228,6 @@ const FilterPanel = ({
                     ))}
                   </Select>
                 </FormControl>
-
                 {filters.dateFilter === 'custom' && (
                   <Grid container spacing={2}>
                     <Grid item xs={6}>
@@ -275,7 +256,6 @@ const FilterPanel = ({
                 )}
               </AccordionDetails>
             </Accordion>
-
             <Accordion
               expanded={expandedSections.category}
               onChange={() => toggleSection('category')}
