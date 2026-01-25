@@ -1,17 +1,5 @@
 import React from 'react';
-import {
-  Box,
-  List,
-  ListItem,
-  ListItemButton,
-  ListItemIcon,
-  ListItemText,
-  Divider,
-  Paper,
-  Typography,
-  Avatar,
-  Switch,
-} from '@mui/material';
+import {Box,List,ListItem,ListItemButton,ListItemIcon,ListItemText, Divider,Paper, Typography, Avatar, Switch} from '@mui/material';
 import {
   Home as HomeIcon,
   Receipt as ReceiptIcon,
@@ -68,7 +56,6 @@ function VerticalNav() {
         bgcolor: 'background.paper',
       }}
     >
-      {/* Заголовок */}
       <Box sx={{ p: 3, textAlign: 'center' }}>
         <Avatar
           sx={{
@@ -90,10 +77,7 @@ function VerticalNav() {
           Учет и контроль бюджета
         </Typography>
       </Box>
-
       <Divider sx={{ mx: 2 }} />
-
-      {/* Навигация */}
       <List sx={{ flexGrow: 1, p: 2 }}>
         {navigationItems.map((item) => (
           <ListItem key={item.id} disablePadding sx={{ mb: 1 }}>
@@ -130,10 +114,7 @@ function VerticalNav() {
           </ListItem>
         ))}
       </List>
-
       <Divider sx={{ mx: 2 }} />
-
-      {/* Нижняя панель с переключателем темы */}
       <Box sx={{ p: 3 }}>
         <Box sx={{
           display: 'flex',
@@ -153,7 +134,6 @@ function VerticalNav() {
               {themeMode === 'dark' ? 'Темная тема' : 'Светлая тема'}
             </Typography>
           </Box>
-
           <Switch
             checked={isDarkMode}
             onChange={toggleTheme}
@@ -161,7 +141,6 @@ function VerticalNav() {
             size="small"
           />
         </Box>
-
         <Typography variant="caption" color="text.secondary" sx={{ mt: 2, display: 'block', textAlign: 'center' }}>
           Управляйте финансами эффективно
         </Typography>
