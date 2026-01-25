@@ -1,8 +1,6 @@
-
 import {
   FormControl, InputLabel, Select, MenuItem,
-  Box, Typography
-} from '@mui/material'
+  Box, Typography} from '@mui/material'
 import { getIconByName } from './categoriesData'
 import type { Category } from './categoriesData'
 
@@ -12,7 +10,6 @@ interface CategorySelectProps {
   setSelectedCategory: (category: string) => void;
   categories: Category[];
 }
-
 function CategorySelect({
                           type,
                           selectedCategory,
@@ -61,7 +58,7 @@ function CategorySelect({
           : `Доступно ${filteredCategories.length} категорий расходов`}
       </Typography>
     </FormControl>
-  )
-}
+  );
+};
 
 export default CategorySelect
