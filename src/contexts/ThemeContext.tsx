@@ -39,7 +39,6 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
     localStorage.setItem('themeMode', themeMode);
   }, [themeMode]);
 
-  // Светлая тема
   const lightTheme = createTheme({
     palette: {
       mode: 'light',
