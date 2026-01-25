@@ -11,10 +11,8 @@ import {
 } from 'firebase/auth';
 import { ref, set, get, child } from 'firebase/database';
 
-// Импортируем из нашего конфигурационного файла
 import { auth, database } from '../firebase/config';
 
-// Создаем свой тип для совместимости
 type User = FirebaseUser;
 
 interface FirebaseContextType {
@@ -62,12 +60,10 @@ export const FirebaseProvider = ({ children }: FirebaseProviderProps) => {
   const register = async (email: string, password: string, name: string) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
 
-    // Обновляем профиль с именем
     await updateProfile(userCredential.user, {
       displayName: name
     });
 
-    // Сохраняем базовые данные пользователя
     await saveUserData(userCredential.user.uid, {
       email,
       name,
