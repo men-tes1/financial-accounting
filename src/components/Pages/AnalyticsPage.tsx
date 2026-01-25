@@ -1,27 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import {
-  Box,
-  Typography,
-  Paper,
-  Card,
-  CardContent,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
-  ToggleButton,
-  ToggleButtonGroup,
-  Divider,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Chip,
-  LinearProgress,
-  Container,
-} from '@mui/material';
+import {Box,Typography,Paper,Card,CardContent, FormControl,InputLabel,Select,MenuItem,
+  ToggleButton,ToggleButtonGroup, Divider,Table,TableBody,TableCell, TableContainer,
+  TableHead,TableRow,Chip,LinearProgress,Container,} from '@mui/material';
 import {
   PieChart as PieChartIcon,
   BarChart as BarChartIcon,
@@ -253,7 +233,6 @@ function AnalyticsPage() {
           Визуализация ваших доходов и расходов
         </Typography>
       </Box>
-
       <Paper elevation={0} sx={{ p: 3, mb: 4, border: '1px solid', borderColor: 'divider' }}>
         <Box sx={{
           display: 'grid',
@@ -273,7 +252,6 @@ function AnalyticsPage() {
               <MenuItem value="all">Всё время</MenuItem>
             </Select>
           </FormControl>
-
           <FormControl fullWidth>
             <InputLabel>Тип данных</InputLabel>
             <Select
@@ -286,7 +264,6 @@ function AnalyticsPage() {
               <MenuItem value="all">Все операции</MenuItem>
             </Select>
           </FormControl>
-
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Typography variant="subtitle1" fontWeight="medium">
               Тип графика:
@@ -310,7 +287,6 @@ function AnalyticsPage() {
           </Box>
         </Box>
       </Paper>
-
       <Box sx={{
         display: 'grid',
         gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
@@ -327,7 +303,6 @@ function AnalyticsPage() {
             </Typography>
           </CardContent>
         </Card>
-
         <Card sx={{ height: '100%', textAlign: 'center' }}>
           <CardContent>
             <Typography variant="h4" fontWeight="bold" color="error.main">
@@ -338,7 +313,6 @@ function AnalyticsPage() {
             </Typography>
           </CardContent>
         </Card>
-
         <Card sx={{ height: '100%', textAlign: 'center' }}>
           <CardContent>
             <Typography
@@ -353,7 +327,6 @@ function AnalyticsPage() {
             </Typography>
           </CardContent>
         </Card>
-
         <Card sx={{ height: '100%', textAlign: 'center' }}>
           <CardContent>
             <Typography variant="h4" fontWeight="bold">
@@ -365,7 +338,6 @@ function AnalyticsPage() {
           </CardContent>
         </Card>
       </Box>
-
       <Box sx={{
         display: 'grid',
         gridTemplateColumns: { xs: '1fr', lg: chartType === 'line' ? '1fr' : '2fr 1fr' },
@@ -385,7 +357,6 @@ function AnalyticsPage() {
             {chartType === 'bar' && 'Сравнение категорий'}
             {chartType === 'line' && 'Динамика доходов и расходов'}
           </Typography>
-
           <Box sx={{
             flexGrow: 1,
             height: 400,
@@ -441,7 +412,6 @@ function AnalyticsPage() {
             </ResponsiveContainer>
           </Box>
         </Paper>
-
         {chartType !== 'line' && (
           <Paper elevation={0} sx={{
             minHeight: 500,
@@ -458,7 +428,6 @@ function AnalyticsPage() {
                 {analyticsData.length} категорий
               </Typography>
             </Box>
-
             <Box sx={{
               flexGrow: 1,
               overflow: 'auto',
@@ -531,13 +500,11 @@ function AnalyticsPage() {
           </Paper>
         )}
       </Box>
-
       <Paper elevation={0} sx={{ p: 4, border: '1px solid', borderColor: 'divider' }}>
         <Typography variant="h6" gutterBottom>
           Итоговый отчет
         </Typography>
         <Divider sx={{ mb: 3 }} />
-
         <Box sx={{
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
@@ -578,7 +545,6 @@ function AnalyticsPage() {
               </li>
             </Box>
           </Box>
-
           <Box>
             <Typography variant="subtitle1" gutterBottom fontWeight="medium">
               Рекомендации:
