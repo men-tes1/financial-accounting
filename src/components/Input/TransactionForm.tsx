@@ -1,12 +1,10 @@
-// components/Input/TransactionForm.tsx
 import { useState, useEffect } from 'react';
 import {
   Box, Button, TextField, Select, MenuItem,
   Paper, Typography, FormControl, InputLabel,
   Dialog, DialogTitle, DialogContent, DialogActions,
   Grid, IconButton, Chip, InputAdornment,
-  Alert,
-} from '@mui/material';
+  Alert } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import CategoryIcon from '@mui/icons-material/Category';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -235,13 +233,11 @@ function TransactionForm({
         <Typography variant="h5" gutterBottom fontWeight="bold" textAlign="center">
           Новая операция
         </Typography>
-
         {budgetWarning && (
           <Alert severity="warning" sx={{ mb: 3, borderRadius: 2 }}>
             {budgetWarning}
           </Alert>
         )}
-
         <Box component="form" onSubmit={handleSubmit}>
           <Grid container spacing={3}>
             <Grid isize={{ xs: 12, md: 6 }}>
@@ -257,7 +253,6 @@ function TransactionForm({
                 </Select>
               </FormControl>
             </Grid>
-
             <Grid isize={{ xs: 12, md: 6 }}>
               <FormControl fullWidth>
                 <InputLabel>Категория</InputLabel>
@@ -303,7 +298,6 @@ function TransactionForm({
                 </Select>
               </FormControl>
             </Grid>
-
             <Grid isize={{ xs: 12}}>
               <Button
                 type="button"
@@ -316,7 +310,6 @@ function TransactionForm({
                 Добавить новую категорию
               </Button>
             </Grid>
-
             <Grid isize={{ xs: 12, md: 6 }}>
               <FormControl fullWidth>
                 <TextField
@@ -340,7 +333,6 @@ function TransactionForm({
                 />
               </FormControl>
             </Grid>
-
             <Grid isize={{ xs: 12, md: 6 }}>
               <TextField
                 value={description}
@@ -349,7 +341,6 @@ function TransactionForm({
                 fullWidth
               />
             </Grid>
-
             <Grid isize={{ xs: 12}}>
               <Button
                 type="submit"
@@ -372,7 +363,6 @@ function TransactionForm({
           </Grid>
         </Box>
       </Paper>
-
       <Dialog
         open={openCategoryDialog}
         onClose={() => setOpenCategoryDialog(false)}
@@ -394,7 +384,6 @@ function TransactionForm({
             onChange={(e) => setNewCategoryName(e.target.value)}
             sx={{ mb: 3 }}
           />
-
           <FormControl fullWidth sx={{ mb: 3 }}>
             <InputLabel>Тип категории</InputLabel>
             <Select
@@ -406,7 +395,6 @@ function TransactionForm({
               <MenuItem value="расход">Расход</MenuItem>
             </Select>
           </FormControl>
-
           <Typography variant="subtitle2" gutterBottom>
             Выберите иконку:
           </Typography>
@@ -428,7 +416,6 @@ function TransactionForm({
               );
             })}
           </Grid>
-
           <Typography variant="subtitle2" gutterBottom>
             Выберите цвет:
           </Typography>
@@ -449,7 +436,6 @@ function TransactionForm({
               </Grid>
             ))}
           </Grid>
-
           <Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}>
             <Typography variant="subtitle2" gutterBottom>
               Предпросмотр:
@@ -497,7 +483,6 @@ function TransactionForm({
           </Button>
         </DialogActions>
       </Dialog>
-
       <Dialog
         open={deleteCategoryDialog}
         onClose={() => setDeleteCategoryDialog(false)}
@@ -553,6 +538,6 @@ function TransactionForm({
       </Dialog>
     </>
   );
-}
+};
 
 export default TransactionForm;
